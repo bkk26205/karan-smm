@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KARAN SMM - Services</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+    }
+    header {
+      background: #7b2cff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { margin: 0; font-size: 20px; }
+
+    /* Banner style */
+    .banner {
+      padding: 10px;
+    }
+    .banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .services {
+      padding: 15px;
+    }
+    .service {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .service .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .service img {
+      width: 32px;
+      height: 32px;
+    }
+    .service span {
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .pay-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .pay-btn:hover { background: #005fcc; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Active Real Services Buy at Best Price</h1>
+</header>
+
+<!-- 🔥 Banner Photo -->
+<div class="banner">
+  <img src="pic.png" alt="Banner" />
+</div>
+
+<div class="services">
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      <span>10K Instagram Followers</span>
+    </div>
+    <button class="pay-btn" data-amount="49" data-service="10K Instagram Followers">Pay ₹49</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      <span>50K Instagram Post Likes</span>
+    </div>
+    <button class="pay-btn" data-amount="29" data-service="50K Instagram Post Likes">Pay ₹29</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      <span>100K Instagram Reel Views</span>
+    </div>
+    <button class="pay-btn" data-amount="29" data-service="100K Instagram Reel Views">Pay ₹29</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/7640/7640484.png" alt="Blue Tick">
+      <span>Instagram Blue Tick</span>
+    </div>
+    <button class="pay-btn" data-amount="99" data-service="Instagram Blue Tick">Pay ₹99</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+      <span>1K YouTube Subscribers</span>
+    </div>
+    <button class="pay-btn" data-amount="49" data-service="1K YouTube Subscribers">Pay ₹49</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+      <span>10K YouTube Views</span>
+    </div>
+    <button class="pay-btn" data-amount="29" data-service="10K YouTube Views">Pay ₹29</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+      <span>10K TikTok Followers</span>
+    </div>
+    <button class="pay-btn" data-amount="29" data-service="10K TikTok Followers">Pay ₹29</button>
+  </div>
+
+  <div class="service">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      <span>2K Facebook Likes</span>
+    </div>
+    <button class="pay-btn" data-amount="29" data-service="2K Facebook Likes">Pay ₹29</button>
+  </div>
+
+</div>
+
+<script>
+  const UPI_ID = "karanbanjara0808@okicici"; // apna UPI ID
+  const NAME = "Karan"; // apna naam
+
+  document.querySelectorAll('.pay-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      let amt = btn.dataset.amount;
+      let service = btn.dataset.service;
+      let upiLink = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(NAME)}&am=${amt}&cu=INR&tn=${encodeURIComponent(service)}`;
+      window.location.href = upiLink;
+    });
+  });
+</script>
+
+</body>
+</html>
